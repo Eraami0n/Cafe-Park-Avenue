@@ -411,3 +411,94 @@
         widgets.forEach(mountCoffeeWidget);
     });
 })();
+
+// ========================================================
+// ЖИВИЙ КАЛЬКУЛЯТОР ДЛЯ КОНСТРУКТОРА ТОРТА (#cakeBuilderForm)
+// Ізольований модуль без глобальних змінних та з XSS-захистом (.textContent)
+// ========================================================
+(function initCakeBuilderLiveModule() {
+    const CAKE_BASES = Object.freeze({
+        vanilla:      'Ванільний бісквіт',
+        chocolate:    'Шоколадний Callebaut',
+        carrot:       'Морквяно-горіховий',
+        'red-velvet': 'Червоний оксамит'
+    });
+
+    const CAKE_CREAMS = Object.freeze({
+        'mascarpone-berries':  'Маскарпоне & Ягоди',
+        'salted-caramel':      'Карамель & Фундук',
+        'pistachio-raspberry': 'Фісташка & Малина'
+    });
+
+    const CAKE_WEIGHTS = Object.freeze({
+        '1.5kg': { label: '1.5 кг (6–8 осіб)',     price: 1100 },
+        '2.5kg': { label: '2.5 кг (12–15 гостей)', price: 1750 },
+        '4.0kg': { label: '4.0 кг (20–25 гостей)', price: 2800 }
+    });
+
+    const CAKE_DECORS = Object.freeze({
+        berries:  { label: 'Свіжі ягоди',            price: 180 },
+        macarons: { label: 'Французькі макарони',    price: 140 },
+        gold:     { label: 'Харчове золото',         price: 90 },
+        candles:  { label: 'Набір святкових свічок', price: 50 }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('cakeBuilderForm');
+        const configEl = document.getElementById('cakeLiveConfig');
+        const totalEl = document.getElementById('cakeLiveTotal');
+        const decorEl = document.getElementById('cakeLiveDecor');
+        const textPreviewEl = document.getElementById('cakeLiveTextPreview');
+        const cakeTextInput = document.getElementById('cake_text');
+
+        if (!form || !configEl || !totalEl || !decorEl) return;
+
+        function updateCakeSummary() {
+            const baseInput = form.querySelector('input[name="cake_base"]:checked');
+            const creamInput = form.querySelector('input[name="cake_cream"]:checked');
+            const weightInput = form.querySelector('input[name="cake_weight"]:checked');
+            const decorInputs = form.querySelectorAll('input[name="cake_decor"]:checked');
+
+            const baseKey = baseInput ? baseInput.value : 'vanilla';
+            const creamKey = creamInput ? creamInput.value : 'mascarpone-berries';
+            const weightKey = weightInput ? weightInput.value : '1.5kg';
+
+            const baseLabel = Object.prototype.hasOwnProperty.call(CAKE_BASES, baseKey)
+                ? CAKE_BASES[baseKey] : CAKE_BASES.vanilla;
+            const creamLabel = Object.prototype.hasOwnProperty.call(CAKE_CREAMS, creamKey)
+                ? CAKE_CREAMS[creamKey] : CAKE_CREAMS['mascarpone-berries'];
+            const weightInfo = Object.prototype.hasOwnProperty.call(CAKE_WEIGHTS, weightKey)
+                ? CAKE_WEIGHTS[weightKey] : CAKE_WEIGHTS['1.5kg'];
+
+            let decorPrice = 0;
+            const decorLabels = [];
+            decorInputs.forEach((cb) => {
+                if (Object.prototype.hasOwnProperty.call(CAKE_DECORS, cb.value)) {
+                    const item = CAKE_DECORS[cb.value];
+                    decorPrice += item.price;
+                    decorLabels.push(`${item.label} (+${item.price} ₴)`);
+                }
+            });
+
+            const totalPrice = weightInfo.price + decorPrice;
+
+            // Безпечний рендеринг виключно через .textContent (XSS-захист)
+            configEl.textContent = `${baseLabel} • ${creamLabel} • ${weightInfo.label}`;
+            totalEl.textContent = `${totalPrice.toLocaleString('uk-UA')} ₴`;
+            decorEl.textContent = decorLabels.length > 0 ? decorLabels.join(', ') : 'Без додаткового декору';
+
+            if (textPreviewEl && cakeTextInput) {
+                const trimmed = cakeTextInput.value.trim();
+                textPreviewEl.textContent = trimmed !== '' ? `«${trimmed}»` : 'Без напису';
+            }
+        }
+
+        form.addEventListener('change', updateCakeSummary);
+        form.addEventListener('input', updateCakeSummary);
+        form.addEventListener('reset', () => {
+            window.setTimeout(updateCakeSummary, 0);
+        });
+
+        updateCakeSummary();
+    });
+})();
