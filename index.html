@@ -949,218 +949,6 @@
             </div>
         </section>
 
-        <!-- ========================================================
-             СЕКЦІЯ: ІНТЕРАКТИВНИЙ КОНСТРУКТОР КАВОВОГО НАПОЮ (ЛР №11)
-             - Ізольований Vanilla JS віджет (assets/js/widget.js)
-             - Миттєвий перерахунок на подіях input / change / click
-             - 3 рівні Defensive Programming (HTML5 + JS Guards + .textContent XSS захист)
-             ======================================================== -->
-        <section id="coffee-widget" data-coffee-widget class="py-16 md:py-24 bg-brand-warm border-t border-[#e8e0d5]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-14">
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-forest mb-4">
-                        Конструктор авторського кавового напою
-                    </h2>
-                    <p class="text-base sm:text-lg text-brand-espresso-muted leading-relaxed">
-                        Зберіть ідеальну каву за власним смаком — вартість та орієнтовна калорійність перераховуються миттєво.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- Ліва частина: параметри напою (7/12) -->
-                    <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-[#e8e0d5] shadow-soft space-y-6">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <!-- 1. Базовий напій (select) -->
-                            <div>
-                                <label for="coffee-base" class="block text-sm font-bold text-brand-forest mb-2">
-                                    Базовий напій
-                                </label>
-                                <select id="coffee-base" class="w-full rounded-xl border border-[#d8cfc2] bg-brand-hero px-4 py-3 text-base text-brand-espresso focus:border-brand-forest focus:outline-none focus:ring-2 focus:ring-brand-forest/20 transition-all">
-                                    <option value="espresso">Еспресо — 45 грн</option>
-                                    <option value="americano">Американо — 55 грн</option>
-                                    <option value="cappuccino" selected>Капучино — 70 грн</option>
-                                    <option value="latte">Лате — 75 грн</option>
-                                    <option value="raf">Раф-кава — 90 грн</option>
-                                    <option value="matcha">Матча-лате — 95 грн</option>
-                                </select>
-                            </div>
-
-                            <!-- 2. Кількість порцій (input number з min/max + error state) -->
-                            <div>
-                                <label for="coffee-qty" class="block text-sm font-bold text-brand-forest mb-2">
-                                    Кількість порцій (1–50)
-                                </label>
-                                <input
-                                    id="coffee-qty"
-                                    type="number"
-                                    min="1"
-                                    max="50"
-                                    step="1"
-                                    value="1"
-                                    required
-                                    aria-invalid="false"
-                                    aria-describedby="coffee-qty-error"
-                                    class="w-full rounded-xl border border-[#d8cfc2] bg-brand-hero px-4 py-3 text-base text-brand-espresso focus:border-brand-forest focus:outline-none focus:ring-2 focus:ring-brand-forest/20 transition-all"
-                                >
-                                <p id="coffee-qty-error" role="alert" aria-live="polite" class="hidden mt-2 text-xs sm:text-sm font-semibold text-red-600"></p>
-                            </div>
-                        </div>
-
-                        <!-- 3. Об'єм порції (input range) -->
-                        <div class="bg-brand-hero/70 p-4 sm:p-5 rounded-2xl border border-[#e8e0d5]">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                <label for="coffee-size" class="text-sm font-bold text-brand-forest">
-                                    Об’єм стаканчика
-                                </label>
-                                <span id="coffee-size-display" class="text-sm font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
-                                    M (300 мл, +15 грн)
-                                </span>
-                            </div>
-                            <input
-                                id="coffee-size"
-                                type="range"
-                                min="1"
-                                max="3"
-                                step="1"
-                                value="2"
-                                class="w-full accent-[#054a29] cursor-pointer"
-                            >
-                            <div class="flex justify-between text-xs font-semibold text-brand-espresso-muted mt-1.5">
-                                <span>S (200 мл)</span>
-                                <span>M (300 мл)</span>
-                                <span>L (400 мл)</span>
-                            </div>
-                        </div>
-
-                        <!-- 4. Тип молока (select) -->
-                        <div>
-                            <label for="coffee-milk" class="block text-sm font-bold text-brand-forest mb-2">
-                                Тип молока
-                            </label>
-                            <select id="coffee-milk" class="w-full rounded-xl border border-[#d8cfc2] bg-brand-hero px-4 py-3 text-base text-brand-espresso focus:border-brand-forest focus:outline-none focus:ring-2 focus:ring-brand-forest/20 transition-all">
-                                <option value="classic" selected>Класичне фермерське (+0 грн)</option>
-                                <option value="lactosefree">Безлактозне (+15 грн)</option>
-                                <option value="oat">Вівсяне / Мигдалеве (+25 грн)</option>
-                                <option value="coconut">Кокосове (+30 грн)</option>
-                            </select>
-                        </div>
-
-                        <!-- 5. Додаткові опції (checkboxes) -->
-                        <div>
-                            <span class="block text-sm font-bold text-brand-forest mb-3">Додаткові опції</span>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label for="coffee-opt-shot" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#e8e0d5] bg-brand-hero/50 hover:border-brand-forest/50 cursor-pointer transition-colors">
-                                    <span class="flex items-center gap-2.5 text-sm font-medium text-brand-espresso">
-                                        <input id="coffee-opt-shot" type="checkbox" class="w-4 h-4 accent-[#054a29] rounded">
-                                        <span>Додатковий шот еспресо</span>
-                                    </span>
-                                    <span class="text-xs font-bold text-brand-forest whitespace-nowrap">+25 грн</span>
-                                </label>
-
-                                <label for="coffee-opt-syrup" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#e8e0d5] bg-brand-hero/50 hover:border-brand-forest/50 cursor-pointer transition-colors">
-                                    <span class="flex items-center gap-2.5 text-sm font-medium text-brand-espresso">
-                                        <input id="coffee-opt-syrup" type="checkbox" class="w-4 h-4 accent-[#054a29] rounded">
-                                        <span>Крафтовий сироп</span>
-                                    </span>
-                                    <span class="text-xs font-bold text-brand-forest whitespace-nowrap">+20 грн</span>
-                                </label>
-
-                                <label for="coffee-opt-cream" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#e8e0d5] bg-brand-hero/50 hover:border-brand-forest/50 cursor-pointer transition-colors">
-                                    <span class="flex items-center gap-2.5 text-sm font-medium text-brand-espresso">
-                                        <input id="coffee-opt-cream" type="checkbox" class="w-4 h-4 accent-[#054a29] rounded">
-                                        <span>Збиті вершки</span>
-                                    </span>
-                                    <span class="text-xs font-bold text-brand-forest whitespace-nowrap">+20 грн</span>
-                                </label>
-
-                                <label for="coffee-opt-cup" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#e8e0d5] bg-brand-hero/50 hover:border-brand-forest/50 cursor-pointer transition-colors">
-                                    <span class="flex items-center gap-2.5 text-sm font-medium text-brand-espresso">
-                                        <input id="coffee-opt-cup" type="checkbox" class="w-4 h-4 accent-[#054a29] rounded">
-                                        <span>Термостакан із собою</span>
-                                    </span>
-                                    <span class="text-xs font-bold text-brand-forest whitespace-nowrap">+10 грн</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- 6. Підпис на стаканчику (XSS-безпечний input) -->
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <label for="coffee-note" class="text-sm font-bold text-brand-forest">
-                                    Ім’я або побажання на стаканчику (необов’язково)
-                                </label>
-                                <span id="coffee-note-counter" class="text-xs text-brand-espresso-muted font-mono">0 / 40</span>
-                            </div>
-                            <input
-                                id="coffee-note"
-                                type="text"
-                                maxlength="40"
-                                placeholder="Наприклад: Гарного дня, Олено!"
-                                class="w-full rounded-xl border border-[#d8cfc2] bg-brand-hero px-4 py-3 text-base text-brand-espresso focus:border-brand-forest focus:outline-none focus:ring-2 focus:ring-brand-forest/20 transition-all"
-                            >
-                        </div>
-                    </div>
-
-                    <!-- Права частина: живий чек і підсумок (5/12) -->
-                    <aside class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-[#e8e0d5] shadow-card lg:sticky lg:top-24">
-                        <h3 class="font-serif text-2xl font-bold text-brand-forest mb-5 pb-3 border-b border-[#e8e0d5]">
-                            Ваш авторський напій
-                        </h3>
-
-                        <div class="space-y-4 text-sm text-brand-espresso mb-6">
-                            <div>
-                                <span class="text-xs uppercase tracking-wider text-brand-espresso-muted font-bold block mb-1">Склад напою</span>
-                                <p id="coffee-summary-drink" class="font-semibold text-base text-brand-forest">Капучино M (300 мл) • Класичне фермерське</p>
-                            </div>
-                            <div>
-                                <span class="text-xs uppercase tracking-wider text-brand-espresso-muted font-bold block mb-1">Додатки</span>
-                                <p id="coffee-summary-extras" class="text-brand-espresso-muted">Без додаткових опцій</p>
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-brand-hero border border-[#e8e0d5]">
-                                <span class="text-xs uppercase tracking-wider text-brand-espresso-muted font-bold block mb-1">Підпис на стаканчику</span>
-                                <p id="coffee-cup-preview" class="font-serif italic text-brand-forest text-base break-words">Для особливого настрою</p>
-                            </div>
-                        </div>
-
-                        <div class="p-5 rounded-2xl bg-brand-forest text-white mb-6">
-                            <div class="flex items-baseline justify-between gap-2 mb-1">
-                                <span class="text-sm text-white/80 font-medium">Загальна вартість:</span>
-                                <span id="coffee-total-price" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">85 грн</span>
-                            </div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-white/80 pt-2 border-t border-white/15">
-                                <span id="coffee-unit-price">85 грн × 1 шт.</span>
-                                <span id="coffee-kcal">~165 ккал / порція</span>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <button
-                                id="coffee-order-btn"
-                                type="button"
-                                class="flex-1 inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full bg-brand-forest text-white font-bold text-base shadow-md hover:bg-brand-forest-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest focus-visible:ring-offset-2 transition-all"
-                            >
-                                Замовити напій
-                            </button>
-                            <button
-                                id="coffee-reset-btn"
-                                type="button"
-                                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-full border border-[#d8cfc2] bg-brand-hero text-brand-espresso font-semibold text-sm hover:border-brand-forest hover:text-brand-forest focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest transition-all"
-                            >
-                                Скинути
-                            </button>
-                        </div>
-
-                        <div
-                            id="coffee-status-banner"
-                            role="status"
-                            aria-live="polite"
-                            class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium leading-relaxed"
-                        ></div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
         <section id="cake-builder" class="py-16 md:py-24 bg-white border-y border-[#e8e0d5]/60">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-14">
@@ -1394,19 +1182,38 @@
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="sm:col-span-2">
-                                    <label for="cake_text" class="block text-xs font-semibold text-brand-espresso uppercase tracking-wider mb-2">Напис на шоколадній табличці:</label>
-                                    <input
-                                        type="text"
-                                        id="cake_text"
-                                        name="cake_text"
-                                        maxlength="80"
-                                        aria-invalid="false"
-                                        aria-describedby="cakeTextError"
-                                        placeholder="З днем народження"
-                                        class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-gray-300 bg-white text-brand-espresso placeholder-stone-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/30 focus:border-brand-forest transition-colors duration-200"
-                                    >
-                                    <p id="cakeTextError" class="hidden mt-1.5 text-xs sm:text-sm font-medium text-red-600" role="alert" aria-live="polite"></p>
+                                <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="sm:col-span-2">
+                                        <label for="cake_text" class="block text-xs font-semibold text-brand-espresso uppercase tracking-wider mb-2">Напис на шоколадній табличці:</label>
+                                        <input
+                                            type="text"
+                                            id="cake_text"
+                                            name="cake_text"
+                                            maxlength="80"
+                                            aria-invalid="false"
+                                            aria-describedby="cakeTextError"
+                                            placeholder="З днем народження"
+                                            class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-gray-300 bg-white text-brand-espresso placeholder-stone-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/30 focus:border-brand-forest transition-colors duration-200"
+                                        >
+                                        <p id="cakeTextError" class="hidden mt-1.5 text-xs sm:text-sm font-medium text-red-600" role="alert" aria-live="polite"></p>
+                                    </div>
+                                    <div>
+                                        <label for="cake_qty" class="block text-xs font-semibold text-brand-espresso uppercase tracking-wider mb-2">Кількість тортів (1–20):</label>
+                                        <input
+                                            type="number"
+                                            id="cake_qty"
+                                            name="cake_qty"
+                                            min="1"
+                                            max="20"
+                                            step="1"
+                                            value="1"
+                                            required
+                                            aria-invalid="false"
+                                            aria-describedby="cakeQtyError"
+                                            class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-gray-300 bg-white text-brand-espresso focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/30 focus:border-brand-forest transition-colors duration-200"
+                                        >
+                                        <p id="cakeQtyError" class="hidden mt-1.5 text-xs sm:text-sm font-medium text-red-600" role="alert" aria-live="polite"></p>
+                                    </div>
                                 </div>
                                 <div>
                                     <label for="cust_name" class="block text-xs font-semibold text-brand-espresso uppercase tracking-wider mb-2">Ваше ім'я <span class="text-red-600" aria-hidden="true">*</span>:</label>
@@ -1470,7 +1277,8 @@
                                 </div>
                                 <div class="sm:text-right shrink-0">
                                     <span class="text-xs uppercase tracking-wider text-white/75 font-bold block">Орієнтовна вартість</span>
-                                    <span id="cakeLiveTotal" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">1 280 ₴</span>
+                                    <span id="cakeLiveTotal" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight block">1 280 ₴</span>
+                                    <span id="cakeLiveUnit" class="text-xs text-white/80">1 280 ₴ × 1 шт.</span>
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-white/85">
