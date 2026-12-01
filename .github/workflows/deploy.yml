@@ -1,0 +1,66 @@
+name: CI/CD Production Deploy
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  quality-audit:
+    name: CI Quality, SEO & Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify JavaScript Syntax (Vanilla JS)
+        run: |
+          node --check assets/js/validation.js
+          node --check assets/js/plugins.js
+          node --check assets/js/widget.js
+          echo "All JS modules passed syntax check!"
+
+      - name: Security & SEO Quality Gate
+        run: |
+          test -f index.html
+          test -f robots.txt
+          test -f sitemap.xml
+          test -f assets/images/hero-cake-large.webp
+          ! grep -q "innerHTML" assets/js/widget.js
+          grep -q 'rel="canonical"' index.html
+          grep -q 'fetchpriority="high"' index.html
+          echo "SEO, WebP, and XSS Security Gates passed!"
+
+  deploy:
+    name: CD Production Release (Vercel)
+    needs: quality-audit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy via Vercel CLI (when VERCEL_TOKEN secret is set)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            npm install --global vercel@latest
+            vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+            vercel deploy --prod --yes --token="$VERCEL_TOKEN"
+          else
+            echo "Using native Vercel GitHub Integration for production deploy."
+          fi
+
+      - name: Verify Live Production Deployment on Vercel Edge
+        run: |
+          sleep 10
+          curl -fsSL https://cafe-park-avenue.vercel.app/ | grep -q "hero-cake-large.webp"
+          echo "Production site https://cafe-park-avenue.vercel.app/ is LIVE and verified!"

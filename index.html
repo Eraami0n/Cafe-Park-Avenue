@@ -5,16 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cafe Park Avenue — Авторські торти та кава в Монастирищі</title>
     <meta name="description" content="Крафтові десерти, торти на замовлення та кава в м. Монастирище (вул. Соборна, 132) від Cafe Park Avenue. Свіжа випічка щодня з 07:30 до 22:00! Відеопрезентація, інтерактивна карта Google Maps та живі інформери.">
-    <link rel="icon" type="image/png" href="assets/images/logo-mark.png">
+    <link rel="canonical" href="https://cafe-park-avenue.vercel.app/">
+    <link rel="icon" type="image/webp" href="assets/images/logo-mark.webp">
+    <link rel="preload" as="image" href="assets/images/hero-cake-large.webp" fetchpriority="high">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Cafe Park Avenue — Авторські торти та кава в Монастирищі">
     <meta property="og:description" content="Крафтові десерти, торти на замовлення та ароматна кава щодня з 07:30 до 22:00 у м. Монастирище.">
-    <meta property="og:image" content="assets/images/hero-cake-large.png">
+    <meta property="og:image" content="assets/images/hero-cake-large.webp">
 
     <!-- Шрифти: Cormorant Garamond (Headings) та Plus Jakarta Sans (Body/UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
     <!-- Tailwind CSS CDN  -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -59,8 +64,12 @@
          JS-БІБЛІОТЕКИ ТА ДИНАМІЧНІ КОМПОНЕНТИ (ЛР №10)
          Підключення CSS-стилів бібліотек Swiper.js v11 та Fancybox v5 через CDN
          ======================================================== -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'" />
+    <noscript>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    </noscript>
     <style>
         /* Стилізація та адаптивність для Swiper.js v11 у стилі бренду Cafe Park Avenue */
         .reviews-swiper .swiper-slide {
@@ -103,7 +112,7 @@
             <!-- Зона логотипа ліворуч -->
             <div class="flex items-center">
                 <a href="#top" class="flex items-center gap-3 group shrink-0" aria-label="Cafe Park Avenue — на головну">
-                    <img src="assets/images/logo-mark.png" alt="Логотип Cafe Park Avenue" class="w-11 h-11 object-contain transition-transform duration-300 group-hover:rotate-6 shrink-0">
+                    <img src="assets/images/logo-mark.webp" alt="Логотип Cafe Park Avenue" width="44" height="44" decoding="async" class="w-11 h-11 object-contain transition-transform duration-300 group-hover:rotate-6 shrink-0">
                     <span class="font-serif text-2xl font-bold text-brand-forest tracking-wide whitespace-nowrap">Cafe Park Avenue</span>
                 </a>
             </div>
@@ -169,7 +178,7 @@
                     <!-- Головний заголовок сторінки (h1) у фірмовому темно-зеленому кольорі -->
                     <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-brand-forest leading-[1.15] mb-5 tracking-tight">
                         <span class="block">Кав'ярня-кондитерська:</span>
-                        <span class="block mt-1 whitespace-nowrap text-amber-600 font-extrabold text-2xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl min-h-[1.25em]">
+                        <span class="block mt-1 whitespace-nowrap text-amber-700 font-extrabold text-2xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl min-h-[1.25em]">
                             <span id="typed-hero-text">Авторські торти</span>
                         </span>
                     </h1>
@@ -193,7 +202,7 @@
 
             <!-- Безшовне зображення десерту, закріплене в правому нижньому куті банера -->
             <div class="hero-media">
-                <img src="assets/images/hero-cake-large.png" alt="Авторські торти та запашна кава Cafe Park Avenue" class="hero-img-unframed">
+                <img src="assets/images/hero-cake-large.webp" alt="Авторські торти та запашна кава Cafe Park Avenue" width="811" height="653" fetchpriority="high" decoding="async" class="hero-img-unframed">
             </div>
         </section>
 
@@ -318,8 +327,8 @@
                     <!-- Картка 1: Торт Kinder Bueno -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/kinder-bueno-cake.jpg" data-fancybox="dessert-gallery" data-caption="Торт Kinder Bueno — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/kinder-bueno-cake.jpg" alt="Торт Kinder Bueno" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/kinder-bueno-cake.webp" data-fancybox="dessert-gallery" data-caption="Торт Kinder Bueno — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/kinder-bueno-cake.webp" alt="Торт Kinder Bueno" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -343,8 +352,8 @@
                     <!-- Картка 2: Карамельний Чізкейк -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/cheesecake.jpg" data-fancybox="dessert-gallery" data-caption="Карамельний Чізкейк — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/cheesecake.jpg" alt="Карамельний Чізкейк" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/cheesecake.webp" data-fancybox="dessert-gallery" data-caption="Карамельний Чізкейк — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/cheesecake.webp" alt="Карамельний Чізкейк" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -368,8 +377,8 @@
                     <!-- Картка 3: Корпусний десерт "Малина" -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/raspberry-dessert.jpg" data-fancybox="dessert-gallery" data-caption="Корпусний десерт Малина — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/raspberry-dessert.jpg" alt="Корпусний десерт Малина" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/raspberry-dessert.webp" data-fancybox="dessert-gallery" data-caption="Корпусний десерт Малина — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/raspberry-dessert.webp" alt="Корпусний десерт Малина" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -393,8 +402,8 @@
                     <!-- Картка 4: Корпусний десерт "Манго" -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/mango-dessert.jpg" data-fancybox="dessert-gallery" data-caption="Корпусний десерт Манго — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/mango-dessert.jpg" alt="Корпусний десерт Манго" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/mango-dessert.webp" data-fancybox="dessert-gallery" data-caption="Корпусний десерт Манго — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/mango-dessert.webp" alt="Корпусний десерт Манго" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -418,8 +427,8 @@
                     <!-- Картка 5: Корпусний десерт "Апельсин" -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/orange-dessert.jpg" data-fancybox="dessert-gallery" data-caption="Корпусний десерт Апельсин — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/orange-dessert.jpg" alt="Корпусний десерт Апельсин" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/orange-dessert.webp" data-fancybox="dessert-gallery" data-caption="Корпусний десерт Апельсин — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/orange-dessert.webp" alt="Корпусний десерт Апельсин" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -442,8 +451,8 @@
                     <!-- Картка 6: Фісташковий еклер -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/eclair.jpg" data-fancybox="dessert-gallery" data-caption="Фісташковий еклер — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/eclair.jpg" alt="Фісташковий еклер" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/eclair.webp" data-fancybox="dessert-gallery" data-caption="Фісташковий еклер — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/eclair.webp" alt="Фісташковий еклер" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -467,8 +476,8 @@
                     <!-- Картка 7: Шоколадний еклер -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/chocolate-eclair.jpg" data-fancybox="dessert-gallery" data-caption="Шоколадний еклер — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/chocolate-eclair.jpg" alt="Шоколадний еклер" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/chocolate-eclair.webp" data-fancybox="dessert-gallery" data-caption="Шоколадний еклер — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/chocolate-eclair.webp" alt="Шоколадний еклер" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -491,8 +500,8 @@
                     <!-- Картка 8: Шоколадний Торт Callebaut -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/chocolate-cake.jpg" data-fancybox="dessert-gallery" data-caption="Шоколадний Торт Callebaut — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/chocolate-cake.jpg" alt="Шоколадний Торт Callebaut" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/chocolate-cake.webp" data-fancybox="dessert-gallery" data-caption="Шоколадний Торт Callebaut — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/chocolate-cake.webp" alt="Шоколадний Торт Callebaut" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -516,8 +525,8 @@
                     <!-- Картка 9: Торт "Білий шоколад-вишня" -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/white-choco-cherry.jpg" data-fancybox="dessert-gallery" data-caption="Торт Білий шоколад-вишня — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/white-choco-cherry.jpg" alt="Торт Білий шоколад-вишня" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/white-choco-cherry.webp" data-fancybox="dessert-gallery" data-caption="Торт Білий шоколад-вишня — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/white-choco-cherry.webp" alt="Торт Білий шоколад-вишня" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -540,8 +549,8 @@
                     <!-- Картка 10: Торт "Груша-горіх" -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/pear-walnut-cake.jpg" data-fancybox="dessert-gallery" data-caption="Торт Груша-горіх — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/pear-walnut-cake.jpg" alt="Торт Груша-горіх" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/pear-walnut-cake.webp" data-fancybox="dessert-gallery" data-caption="Торт Груша-горіх — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/pear-walnut-cake.webp" alt="Торт Груша-горіх" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -564,8 +573,8 @@
                     <!-- Картка 11: Морквяний пряний торт -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/carrot-cake.jpg" data-fancybox="dessert-gallery" data-caption="Морквяний пряний торт — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/carrot-cake.jpg" alt="Морквяний пряний торт" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/carrot-cake.webp" data-fancybox="dessert-gallery" data-caption="Морквяний пряний торт — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/carrot-cake.webp" alt="Морквяний пряний торт" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -588,8 +597,8 @@
                     <!-- Картка 12: Мусовий торт "Фантазія" -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/mousse-cake.jpg" data-fancybox="dessert-gallery" data-caption="Мусовий торт Фантазія — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/mousse-cake.jpg" alt="Мусовий торт Фантазія" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/mousse-cake.webp" data-fancybox="dessert-gallery" data-caption="Мусовий торт Фантазія — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/mousse-cake.webp" alt="Мусовий торт Фантазія" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -613,8 +622,8 @@
                     <!-- Картка 13: Торт "Сент-Оноре" -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/saint-honore.jpg" data-fancybox="dessert-gallery" data-caption="Торт Сент-Оноре — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/saint-honore.jpg" alt="Торт Сент-Оноре" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/saint-honore.webp" data-fancybox="dessert-gallery" data-caption="Торт Сент-Оноре — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/saint-honore.webp" alt="Торт Сент-Оноре" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -638,8 +647,8 @@
                     <!-- Картка 14: Торт "Карпатка з вишнею" -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/karpatka-cherry.jpg" data-fancybox="dessert-gallery" data-caption="Торт Карпатка з вишнею — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/karpatka-cherry.jpg" alt="Торт Карпатка з вишнею" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/karpatka-cherry.webp" data-fancybox="dessert-gallery" data-caption="Торт Карпатка з вишнею — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/karpatka-cherry.webp" alt="Торт Карпатка з вишнею" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -662,8 +671,8 @@
                     <!-- Картка 15: Круасан з полуницею -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/croissant.jpg" data-fancybox="dessert-gallery" data-caption="Круасан з полуницею — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/croissant.jpg" alt="Круасан з полуницею" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/croissant.webp" data-fancybox="dessert-gallery" data-caption="Круасан з полуницею — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/croissant.webp" alt="Круасан з полуницею" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -687,8 +696,8 @@
                     <!-- Картка 16: Круасан із солоною карамеллю -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/caramel-croissant.jpg" data-fancybox="dessert-gallery" data-caption="Круасан із солоною карамеллю — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/caramel-croissant.jpg" alt="Круасан із солоною карамеллю" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/caramel-croissant.webp" data-fancybox="dessert-gallery" data-caption="Круасан із солоною карамеллю — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/caramel-croissant.webp" alt="Круасан із солоною карамеллю" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -711,8 +720,8 @@
                     <!-- Картка 17: Сінабон із полуничним кремом -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/cinnabon-strawberry.jpg" data-fancybox="dessert-gallery" data-caption="Сінабон з полуницею — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/cinnabon-strawberry.jpg" alt="Сінабон з полуницею" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/cinnabon-strawberry.webp" data-fancybox="dessert-gallery" data-caption="Сінабон з полуницею — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/cinnabon-strawberry.webp" alt="Сінабон з полуницею" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -735,8 +744,8 @@
                     <!-- Картка 18: Крафтове печиво Брауні -->
                     <article class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col border border-stone-200/60">
                         <div class="relative overflow-hidden aspect-[4/3] bg-stone-100 group/img">
-                            <a href="assets/images/brownie-cookie.jpg" data-fancybox="dessert-gallery" data-caption="Печиво Брауні — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
-                                <img src="assets/images/brownie-cookie.jpg" alt="Печиво Брауні" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <a href="assets/images/brownie-cookie.webp" data-fancybox="dessert-gallery" data-caption="Печиво Брауні — Кондитерська Park Avenue (м. Монастирище)" class="block w-full h-full cursor-zoom-in" title="Збільшити фото у Fancybox v5">
+                                <img src="assets/images/brownie-cookie.webp" alt="Печиво Брауні" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-brand-forest/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                     <span class="p-2.5 rounded-full bg-white/90 text-brand-forest shadow-md transform scale-90 group-hover/img:scale-100 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
@@ -767,7 +776,7 @@
              - Контейнер .video-responsive з пропорціями aspect-ratio: 16 / 9 та змінними :root
              - Обов'язкові атрибути доступності title та відкладеного завантаження loading="lazy"
              ======================================================== -->
-        <section id="promo-video" class="py-16 md:py-24 bg-brand-cream/60 border-t border-[#e8e0d5]/60">
+        <section id="promo-video-extra" class="py-16 md:py-24 bg-brand-cream/60 border-t border-[#e8e0d5]/60">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <span class="inline-block text-xs uppercase tracking-widest text-brand-forest font-bold bg-brand-sage/20 px-3.5 py-1 rounded-full mb-3">Мультимедійна презентація</span>
@@ -832,11 +841,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                     
                     <!-- Галерея 1 -->
-                    <a href="assets/images/chocolate-cake.jpg" 
+                    <a href="assets/images/chocolate-cake.webp" 
                        data-fancybox="dessert-gallery" 
                        data-caption="Фірмовий шоколадно-трюфельний торт Park Avenue з велюровим покриттям та свіжою ожиною"
                        class="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-stone-100 shadow-soft hover:shadow-card transition-all duration-300 block border border-stone-200/70">
-                        <img src="assets/images/chocolate-cake.jpg" 
+                        <img src="assets/images/chocolate-cake.webp" 
                              alt="Шоколадний торт" 
                              loading="lazy" 
                              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
@@ -851,11 +860,11 @@
                     </a>
 
                     <!-- Галерея 2 -->
-                    <a href="assets/images/saint-honore.jpg" 
+                    <a href="assets/images/saint-honore.webp" 
                        data-fancybox="dessert-gallery" 
                        data-caption="Французький торт Saint-Honore — хрустке листкове тісто, профітролі та карамельний крем"
                        class="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-stone-100 shadow-soft hover:shadow-card transition-all duration-300 block border border-stone-200/70">
-                        <img src="assets/images/saint-honore.jpg" 
+                        <img src="assets/images/saint-honore.webp" 
                              alt="Торт Saint-Honore" 
                              loading="lazy" 
                              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
@@ -870,11 +879,11 @@
                     </a>
 
                     <!-- Галерея 3 -->
-                    <a href="assets/images/caramel-croissant.jpg" 
+                    <a href="assets/images/caramel-croissant.webp" 
                        data-fancybox="dessert-gallery" 
                        data-caption="Круасан із домашньою солоною карамеллю — випікається щоранку о 07:00"
                        class="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-stone-100 shadow-soft hover:shadow-card transition-all duration-300 block border border-stone-200/70">
-                        <img src="assets/images/caramel-croissant.jpg" 
+                        <img src="assets/images/caramel-croissant.webp" 
                              alt="Карамельний круасан" 
                              loading="lazy" 
                              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
@@ -889,11 +898,11 @@
                     </a>
 
                     <!-- Галерея 4 -->
-                    <a href="assets/images/chocolate-eclair.jpg" 
+                    <a href="assets/images/chocolate-eclair.webp" 
                        data-fancybox="dessert-gallery" 
                        data-caption="Глянцевий шоколадний еклер з оксамитовим кремом патісьєр із мадагаскарською ваніллю"
                        class="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-stone-100 shadow-soft hover:shadow-card transition-all duration-300 block border border-stone-200/70">
-                        <img src="assets/images/chocolate-eclair.jpg" 
+                        <img src="assets/images/chocolate-eclair.webp" 
                              alt="Шоколадний еклер" 
                              loading="lazy" 
                              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
@@ -908,11 +917,11 @@
                     </a>
 
                     <!-- Галерея 5 -->
-                    <a href="assets/images/mango-dessert.jpg" 
+                    <a href="assets/images/mango-dessert.webp" 
                        data-fancybox="dessert-gallery" 
                        data-caption="Мусове корпусне тістечко «Манго-Маракуя» у дзеркальній глазурі"
                        class="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-stone-100 shadow-soft hover:shadow-card transition-all duration-300 block border border-stone-200/70">
-                        <img src="assets/images/mango-dessert.jpg" 
+                        <img src="assets/images/mango-dessert.webp" 
                              alt="Тістечко Манго" 
                              loading="lazy" 
                              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
@@ -927,11 +936,11 @@
                     </a>
 
                     <!-- Галерея 6 -->
-                    <a href="assets/images/karpatka-cherry.jpg" 
+                    <a href="assets/images/karpatka-cherry.webp" 
                        data-fancybox="dessert-gallery" 
                        data-caption="Традиційний торт Карпатка з ніжною заварною основою та вишневим компоте"
                        class="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-stone-100 shadow-soft hover:shadow-card transition-all duration-300 block border border-stone-200/70">
-                        <img src="assets/images/karpatka-cherry.jpg" 
+                        <img src="assets/images/karpatka-cherry.webp" 
                              alt="Карпатка з вишнею" 
                              loading="lazy" 
                              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
@@ -1824,7 +1833,7 @@
                 <!-- Колонка 1: Логотип бренду та короткий опис -->
                 <div>
                     <div class="flex items-center gap-3 mb-4">
-                        <img src="assets/images/logo-mark.png" alt="Логотип Cafe Park Avenue" class="w-10 h-10 object-contain brightness-110">
+                        <img src="assets/images/logo-mark.webp" alt="Логотип Cafe Park Avenue" width="40" height="40" loading="lazy" decoding="async" class="w-10 h-10 object-contain brightness-110">
                         <span class="font-serif text-2xl font-bold text-white tracking-wide">Cafe Park Avenue</span>
                     </div>
                     <p class="text-sm text-[#FAF9F4]/80 leading-relaxed mb-6">
@@ -1954,12 +1963,12 @@
          JS-БІБЛІОТЕКИ ТА ДИНАМІЧНІ КОМПОНЕНТИ (ЛР №10)
          Підключення Swiper.js v11, Fancybox v5 та Typed.js через CDN (jsDelivr)
          ======================================================== -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
     <!-- Логіка ініціалізації та конфігурації плагінів ЛР №10 -->
-    <script src="assets/js/plugins.js"></script>
-    <!-- Інтерактивний віджет конструктора кавового напою з обробкою Edge Cases (ЛР №11) -->
-    <script src="assets/js/widget.js"></script>
+    <script src="assets/js/plugins.js" defer></script>
+    <!-- Інтерактивний віджет конструктора торта з обробкою Edge Cases (ЛР №11) -->
+    <script src="assets/js/widget.js" defer></script>
 </body>
 </html>
